@@ -106,6 +106,7 @@ npx github:pdg-yns/numeros-fr filters regex</pre><button type="button" class="co
     </div>
     <div class="panneau" role="tabpanel" id="p-api" aria-labelledby="o-api" hidden>
       <div class="bloc-code"><pre id="c-api">npx github:pdg-yns/numeros-fr serve   # http://127.0.0.1:8080
+docker run -p 8080:8080 ghcr.io/pdg-yns/numeros-fr   # ou avec Docker
 
 curl http://127.0.0.1:8080/v1/lookup/0163001234
 curl http://127.0.0.1:8080/v1/filters/regex</pre><button type="button" class="copier" data-cible="c-api">Copier</button></div>
@@ -124,6 +125,7 @@ https://cdn.jsdelivr.net/gh/pdg-yns/numeros-fr@main/data/meta.json</pre><button 
     <h2 id="titre-sources">Sources et limites</h2>
     <p id="date-donnees">Fichiers de l’Arcep chargés…</p>
     <ul id="liste-sources"></ul>
+    <p>Ces fichiers sont relus chaque matin : les données suivent les mises à jour de l’Arcep.</p>
     <p>L’opérateur affiché est celui à qui l’Arcep a attribué le bloc. Avec la portabilité, un numéro a pu partir chez un autre opérateur depuis.</p>
     <p>Les opérateurs apparaissent sous le nom que leur donne l’Arcep, sans classement.</p>
   </section>

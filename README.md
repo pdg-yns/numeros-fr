@@ -9,6 +9,7 @@ Comprendre un numéro de téléphone français en une ligne de code : mobile, fi
 - **JavaScript** (Node, Deno, Bun, navigateur), **Python**, **ligne de commande**, **API HTTP** à héberger soi-même (une commande ou Docker), ou les **fichiers JSON bruts** pour tout autre langage.
 - Les mêmes réponses partout : un test compare JavaScript et Python sur plus de mille numéros.
 - **Listes prêtes à coller** des tranches d’appels automatisés : préfixes, joker, expression régulière, Asterisk, CSV, JSON.
+- **À jour tout seul** : chaque matin, une automatisation relit les fichiers de l’Arcep sur data.gouv.fr et publie ce qui a changé.
 - Léger : environ 10 Ko compressés pour les règles du plan, 90 Ko de plus avec les opérateurs des blocs.
 
 ## Démarrage rapide
@@ -87,11 +88,10 @@ npx github:pdg-yns/numeros-fr serve              # http://127.0.0.1:8080
 npx github:pdg-yns/numeros-fr serve --port 3000 --host 0.0.0.0
 ```
 
-Ou avec Docker :
+Ou avec Docker, image prête à l’emploi :
 
 ```sh
-docker build -t numeros-fr https://github.com/pdg-yns/numeros-fr.git
-docker run -p 8080:8080 numeros-fr
+docker run -p 8080:8080 ghcr.io/pdg-yns/numeros-fr
 ```
 
 ```sh
@@ -206,7 +206,9 @@ Tout vient des jeux ouverts de l’Arcep sur data.gouv.fr :
 - [Ressources en numérotation téléphonique](https://www.data.gouv.fr/datasets/ressources-en-numerotation-telephonique) : blocs attribués (MAJNUM), numéros courts (MAJNFB), blocs gelés (GELNUM) ;
 - [Identifiants de communications électroniques](https://www.data.gouv.fr/datasets/identifiants-de-communications-electroniques) : nom de chaque code opérateur (seulement le nom et le code, rien d’autre).
 
-Les règles du plan (catégories, territoires, prix) sont relues dans le [plan national de numérotation](https://www.arcep.fr/uploads/tx_gsavis/25-2215.pdf) en vigueur depuis le 1er janvier 2026. `node scripts/construire.mjs` relit les fichiers de l’Arcep, contrôle chaque ligne et réécrit `data/` et `src/data/`. Si les fichiers n’ont pas changé, rien n’est réécrit ; si une nouvelle décision de l’Arcep paraît, le script le signale pour que les règles soient relues.
+Les règles du plan (catégories, territoires, prix) sont relues dans le [plan national de numérotation](https://www.arcep.fr/uploads/tx_gsavis/25-2215.pdf) en vigueur depuis le 1er janvier 2026. `node scripts/construire.mjs` relit les fichiers de l’Arcep, contrôle chaque ligne et réécrit `data/` et `src/data/`. Si les fichiers n’ont pas changé, rien n’est réécrit.
+
+Une automatisation GitHub lance ce script chaque matin. Si les fichiers de l’Arcep ont changé, les nouvelles données sont testées puis enregistrées dans le dépôt, et l’image Docker est reconstruite. Si une nouvelle décision de l’Arcep paraît, un ticket est ouvert pour relire les règles du plan.
 
 | Fichier | Contenu |
 |---|---|
@@ -233,7 +235,7 @@ python -m unittest discover -s tests # Python
 
 ## In English
 
-numeros-fr decodes French phone numbers from the official Arcep numbering plan and open data: type (mobile, landline, premium, automated-call ranges…), territory, price, and the operator the number block was assigned to. Zero dependencies, works offline, same API in JavaScript and Python, plus a CLI and raw JSON files. The `filters()` function outputs the ranges reserved for automated calls in formats ready for call blockers (prefix list, wildcard, regex, Asterisk dialplan, CSV, JSON). Labels are in French; field names and category ids are in English.
+numeros-fr decodes French phone numbers from the official Arcep numbering plan and open data: type (mobile, landline, premium, automated-call ranges…), territory, price, and the operator the number block was assigned to. Zero dependencies, works offline, same API in JavaScript and Python, plus a CLI and raw JSON files. The `filters()` function outputs the ranges reserved for automated calls in formats ready for call blockers (prefix list, wildcard, regex, Asterisk dialplan, CSV, JSON). Labels are in French; field names and category ids are in English. The data refreshes itself every morning from data.gouv.fr. A self-hosted HTTP API is one command away: `docker run -p 8080:8080 ghcr.io/pdg-yns/numeros-fr`.
 
 ## Licence
 
