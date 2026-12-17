@@ -1,0 +1,56 @@
+{
+  "name": "numeros-fr",
+  "version": "1.0.0",
+  "description": "Comprendre un numéro de téléphone français : type, territoire, opérateur du bloc, tranches d'appels automatisés. D'après les fichiers officiels de l'Arcep, sans dépendance.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./operators": {
+      "types": "./src/operators.d.ts",
+      "default": "./src/operators.js"
+    },
+    "./data/*": "./data/*",
+    "./package.json": "./package.json"
+  },
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "bin": {
+    "numeros-fr": "bin/numeros-fr.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "data"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test tests/lookup.test.js tests/parite.test.js",
+    "donnees": "node scripts/construire.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "france",
+    "telephone",
+    "phone-number",
+    "arcep",
+    "numerotation",
+    "demarchage",
+    "spam-calls",
+    "open-data",
+    "e164",
+    "telecom"
+  ],
+  "author": "Yanis Pedregal (https://yanis-portfolio.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pdg-yns/numeros-fr.git"
+  },
+  "homepage": "https://pdg-yns.github.io/numeros-fr/",
+  "bugs": "https://github.com/pdg-yns/numeros-fr/issues"
+}

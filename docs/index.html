@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>numeros-fr : comprendre un numéro de téléphone français</title>
+<meta name="description" content="Mobile, fixe, surtaxé, tranche d’appels automatisés, opérateur du bloc : un numéro français décodé d’après les fichiers officiels de l’Arcep. Bibliothèque libre pour JavaScript, Python et la ligne de commande.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="lune.svg" type="image/svg+xml">
+<link rel="preload" href="polices/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/martian-mono-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="demo.js"></script>
+</head>
+<body>
+<a class="evitement" href="#numero">Aller au champ du numéro</a>
+<header class="haut">
+  <a class="marque" href="./"><img src="lune.svg" alt="" width="28" height="28">numeros-fr</a>
+  <nav aria-label="Sections">
+    <a href="#filtres">Filtres</a>
+    <a href="#integrer">L’intégrer</a>
+    <a href="https://github.com/pdg-yns/numeros-fr">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="essai" aria-labelledby="titre">
+    <h1 id="titre">Comprendre un numéro de téléphone français</h1>
+    <p class="chapeau">Mobile, fixe, surtaxé, tranche d’appels automatisés, opérateur du bloc : d’après les fichiers officiels de l’Arcep. Le numéro reste dans votre navigateur.</p>
+
+    <label class="champ" for="numero">Numéro à décoder</label>
+    <input id="numero" type="text" inputmode="tel" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="01 63 00 12 34" aria-describedby="exemples">
+    <p class="exemples" id="exemples">Essayer :
+      <button type="button" data-n="01 63 00 12 34">01 63 00 12 34</button>
+      <button type="button" data-n="07 56 33 12 34">07 56 33 12 34</button>
+      <button type="button" data-n="08 99 12 34 56">08 99 12 34 56</button>
+      <button type="button" data-n="3179">3179</button>
+      <button type="button" data-n="01 99 00 12 34">01 99 00 12 34</button>
+    </p>
+    <div id="resultat" class="resultat" aria-live="polite"></div>
+  </section>
+
+  <section id="filtres" aria-labelledby="titre-filtres">
+    <h2 id="titre-filtres">Repérer les appels automatisés</h2>
+    <p>Le plan de l’Arcep réserve quelques tranches aux systèmes automatisés d’appels et de messages (§ 2.3.7). Voici ces tranches, prêtes à coller dans un bloqueur d’appels, un standard ou un script.</p>
+    <div class="formats" role="radiogroup" aria-label="Format de la liste">
+      <button type="button" role="radio" data-format="list" aria-checked="true">Préfixes</button>
+      <button type="button" role="radio" data-format="wildcard" aria-checked="false">Joker 0162*</button>
+      <button type="button" role="radio" data-format="regex" aria-checked="false">Expression régulière</button>
+      <button type="button" role="radio" data-format="e164" aria-checked="false">International</button>
+      <button type="button" role="radio" data-format="asterisk" aria-checked="false">Asterisk</button>
+      <button type="button" role="radio" data-format="csv" aria-checked="false">CSV</button>
+      <button type="button" role="radio" data-format="json" aria-checked="false">JSON</button>
+    </div>
+    <label class="metropole"><input type="checkbox" id="metropole"> Métropole seulement</label>
+    <div class="bloc-code">
+      <pre id="liste" tabindex="0"></pre>
+      <button type="button" class="copier" data-cible="liste">Copier</button>
+    </div>
+    <p class="adresse">Pour un import automatique, cette adresse suit les mises à jour : <a id="lien-brut" href="#"></a></p>
+    <p class="nuance">Une tranche d’appels automatisés n’est pas une preuve d’arnaque : c’est là que ces appels doivent passer. En cas de démarchage abusif, Service-public explique <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F33267">que faire</a>, et le 33700 reçoit les signalements.</p>
+  </section>
+
+  <section id="integrer" aria-labelledby="titre-integrer">
+    <h2 id="titre-integrer">L’intégrer</h2>
+    <p>Sans dépendance et sans réseau : la même réponse en JavaScript, en Python, en ligne de commande ou depuis les fichiers bruts.</p>
+    <div class="onglets" role="tablist" aria-label="Langage">
+      <button type="button" role="tab" id="o-js" aria-controls="p-js" aria-selected="true">JavaScript</button>
+      <button type="button" role="tab" id="o-web" aria-controls="p-web" aria-selected="false" tabindex="-1">Navigateur</button>
+      <button type="button" role="tab" id="o-py" aria-controls="p-py" aria-selected="false" tabindex="-1">Python</button>
+      <button type="button" role="tab" id="o-cli" aria-controls="p-cli" aria-selected="false" tabindex="-1">Terminal</button>
+      <button type="button" role="tab" id="o-data" aria-controls="p-data" aria-selected="false" tabindex="-1">Données brutes</button>
+    </div>
+    <div class="panneau" role="tabpanel" id="p-js" aria-labelledby="o-js">
+      <div class="bloc-code"><pre id="c-js">npm install github:pdg-yns/numeros-fr
+
+import { lookup, isAutomated } from 'numeros-fr';
+
+lookup('01 63 00 12 34').label;   // 'Numéro des appels automatisés'
+isAutomated('+33 1 63 00 12 34'); // true
+
+// Avec l’opérateur attributaire du bloc (≈ 90 Ko compressés de plus)
+import { lookup } from 'numeros-fr/operators';</pre><button type="button" class="copier" data-cible="c-js">Copier</button></div>
+    </div>
+    <div class="panneau" role="tabpanel" id="p-web" aria-labelledby="o-web" hidden>
+      <div class="bloc-code"><pre id="c-web">&lt;script type="module"&gt;
+  import { lookup } from 'https://cdn.jsdelivr.net/gh/pdg-yns/numeros-fr@main/src/index.js';
+  console.log(lookup('07 56 33 12 34').label); // 'Numéro mobile'
+&lt;/script&gt;</pre><button type="button" class="copier" data-cible="c-web">Copier</button></div>
+    </div>
+    <div class="panneau" role="tabpanel" id="p-py" aria-labelledby="o-py" hidden>
+      <div class="bloc-code"><pre id="c-py">pip install git+https://github.com/pdg-yns/numeros-fr
+
+from numeros_fr import lookup, is_automated, filters
+
+lookup("08 99 12 34 56")["price"]   # prix maximal d’un 089
+is_automated("+33 9 48 22 12 34")   # True
+print(filters("regex"))             # pour re.match()</pre><button type="button" class="copier" data-cible="c-py">Copier</button></div>
+    </div>
+    <div class="panneau" role="tabpanel" id="p-cli" aria-labelledby="o-cli" hidden>
+      <div class="bloc-code"><pre id="c-cli">npx github:pdg-yns/numeros-fr 01 63 00 12 34
+npx github:pdg-yns/numeros-fr 3179 --json
+npx github:pdg-yns/numeros-fr filters regex</pre><button type="button" class="copier" data-cible="c-cli">Copier</button></div>
+    </div>
+    <div class="panneau" role="tabpanel" id="p-data" aria-labelledby="o-data" hidden>
+      <div class="bloc-code"><pre id="c-data">https://cdn.jsdelivr.net/gh/pdg-yns/numeros-fr@main/data/plan.json
+https://cdn.jsdelivr.net/gh/pdg-yns/numeros-fr@main/data/blocks.json
+https://cdn.jsdelivr.net/gh/pdg-yns/numeros-fr@main/data/automated.json
+https://cdn.jsdelivr.net/gh/pdg-yns/numeros-fr@main/data/meta.json</pre><button type="button" class="copier" data-cible="c-data">Copier</button></div>
+      <p class="petit">Le format de chaque fichier est décrit dans le dépôt. N’importe quel langage peut les lire.</p>
+    </div>
+  </section>
+
+  <section class="sources" aria-labelledby="titre-sources">
+    <h2 id="titre-sources">Sources et limites</h2>
+    <p id="date-donnees">Fichiers de l’Arcep chargés…</p>
+    <ul id="liste-sources"></ul>
+    <p>L’opérateur affiché est celui à qui l’Arcep a attribué le bloc. Avec la portabilité, un numéro a pu partir chez un autre opérateur depuis.</p>
+    <p>Les opérateurs apparaissent sous le nom que leur donne l’Arcep, sans classement.</p>
+  </section>
+</main>
+
+<footer class="bas">
+  <p>Code sous licence MIT, données de l’Arcep sous Licence Ouverte. Fait par <a href="https://yanis-portfolio.com">Yanis Pedregal</a>.</p>
+</footer>
+</body>
+</html>

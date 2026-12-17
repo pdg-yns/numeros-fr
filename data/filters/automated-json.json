@@ -1,0 +1,134 @@
+[
+  {
+    "prefix": "0162",
+    "e164": "+33162",
+    "territory": "M",
+    "territoryName": "France métropolitaine"
+  },
+  {
+    "prefix": "0163",
+    "e164": "+33163",
+    "territory": "M",
+    "territoryName": "France métropolitaine"
+  },
+  {
+    "prefix": "0270",
+    "e164": "+33270",
+    "territory": "M",
+    "territoryName": "France métropolitaine"
+  },
+  {
+    "prefix": "0271",
+    "e164": "+33271",
+    "territory": "M",
+    "territoryName": "France métropolitaine"
+  },
+  {
+    "prefix": "0377",
+    "e164": "+33377",
+    "territory": "M",
+    "territoryName": "France métropolitaine"
+  },
+  {
+    "prefix": "0378",
+    "e164": "+33378",
+    "territory": "M",
+    "territoryName": "France métropolitaine"
+  },
+  {
+    "prefix": "0424",
+    "e164": "+33424",
+    "territory": "M",
+    "territoryName": "France métropolitaine"
+  },
+  {
+    "prefix": "0425",
+    "e164": "+33425",
+    "territory": "M",
+    "territoryName": "France métropolitaine"
+  },
+  {
+    "prefix": "0568",
+    "e164": "+33568",
+    "territory": "M",
+    "territoryName": "France métropolitaine"
+  },
+  {
+    "prefix": "0569",
+    "e164": "+33569",
+    "territory": "M",
+    "territoryName": "France métropolitaine"
+  },
+  {
+    "prefix": "0948",
+    "e164": "+33948",
+    "territory": "M",
+    "territoryName": "France métropolitaine"
+  },
+  {
+    "prefix": "0949",
+    "e164": "+33949",
+    "territory": "M",
+    "territoryName": "France métropolitaine"
+  },
+  {
+    "prefix": "05988",
+    "e164": "+5945988",
+    "territory": "GF",
+    "territoryName": "Guyane"
+  },
+  {
+    "prefix": "09476",
+    "e164": "+5949476",
+    "territory": "GF",
+    "territoryName": "Guyane"
+  },
+  {
+    "prefix": "05987",
+    "e164": "+5905987",
+    "territory": "GP",
+    "territoryName": "Guadeloupe, Saint-Martin et Saint-Barthélemy"
+  },
+  {
+    "prefix": "09475",
+    "e164": "+5909475",
+    "territory": "GP",
+    "territoryName": "Guadeloupe, Saint-Martin et Saint-Barthélemy"
+  },
+  {
+    "prefix": "05989",
+    "e164": "+5965989",
+    "territory": "MQ",
+    "territoryName": "Martinique"
+  },
+  {
+    "prefix": "09477",
+    "e164": "+5969477",
+    "territory": "MQ",
+    "territoryName": "Martinique"
+  },
+  {
+    "prefix": "02688",
+    "e164": "+2622688",
+    "territory": "RE",
+    "territoryName": "La Réunion"
+  },
+  {
+    "prefix": "09479",
+    "e164": "+2629479",
+    "territory": "RE",
+    "territoryName": "La Réunion"
+  },
+  {
+    "prefix": "02689",
+    "e164": "+2622689",
+    "territory": "YT",
+    "territoryName": "Mayotte"
+  },
+  {
+    "prefix": "09478",
+    "e164": "+2629478",
+    "territory": "YT",
+    "territoryName": "Mayotte"
+  }
+]
