@@ -70,6 +70,7 @@
       <button type="button" role="tab" id="o-web" aria-controls="p-web" aria-selected="false" tabindex="-1">Navigateur</button>
       <button type="button" role="tab" id="o-py" aria-controls="p-py" aria-selected="false" tabindex="-1">Python</button>
       <button type="button" role="tab" id="o-cli" aria-controls="p-cli" aria-selected="false" tabindex="-1">Terminal</button>
+      <button type="button" role="tab" id="o-api" aria-controls="p-api" aria-selected="false" tabindex="-1">API HTTP</button>
       <button type="button" role="tab" id="o-data" aria-controls="p-data" aria-selected="false" tabindex="-1">Données brutes</button>
     </div>
     <div class="panneau" role="tabpanel" id="p-js" aria-labelledby="o-js">
@@ -102,6 +103,13 @@ print(filters("regex"))             # pour re.match()</pre><button type="button"
       <div class="bloc-code"><pre id="c-cli">npx github:pdg-yns/numeros-fr 01 63 00 12 34
 npx github:pdg-yns/numeros-fr 3179 --json
 npx github:pdg-yns/numeros-fr filters regex</pre><button type="button" class="copier" data-cible="c-cli">Copier</button></div>
+    </div>
+    <div class="panneau" role="tabpanel" id="p-api" aria-labelledby="o-api" hidden>
+      <div class="bloc-code"><pre id="c-api">npx github:pdg-yns/numeros-fr serve   # http://127.0.0.1:8080
+
+curl http://127.0.0.1:8080/v1/lookup/0163001234
+curl http://127.0.0.1:8080/v1/filters/regex</pre><button type="button" class="copier" data-cible="c-api">Copier</button></div>
+      <p class="petit">Pour PHP, Java, Go ou un outil sans code : l’API tourne chez vous (une commande, ou Docker) et n’enregistre aucun numéro.</p>
     </div>
     <div class="panneau" role="tabpanel" id="p-data" aria-labelledby="o-data" hidden>
       <div class="bloc-code"><pre id="c-data">https://cdn.jsdelivr.net/gh/pdg-yns/numeros-fr@main/data/plan.json

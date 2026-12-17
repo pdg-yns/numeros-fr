@@ -6,7 +6,7 @@ Comprendre un numéro de téléphone français en une ligne de code : mobile, fi
 
 <p align="center"><a href="https://pdg-yns.github.io/numeros-fr/"><img src="docs/apercu.png" width="620" alt="La démo : le numéro 01 63 00 12 34 est reconnu comme un numéro des appels automatisés, en France métropolitaine, § 2.3.7 du plan de l’Arcep."></a></p>
 
-- **JavaScript** (Node, Deno, Bun, navigateur), **Python**, **ligne de commande**, ou les **fichiers JSON bruts** pour tout autre langage.
+- **JavaScript** (Node, Deno, Bun, navigateur), **Python**, **ligne de commande**, **API HTTP** à héberger soi-même (une commande ou Docker), ou les **fichiers JSON bruts** pour tout autre langage.
 - Les mêmes réponses partout : un test compare JavaScript et Python sur plus de mille numéros.
 - **Listes prêtes à coller** des tranches d’appels automatisés : préfixes, joker, expression régulière, Asterisk, CSV, JSON.
 - Léger : environ 10 Ko compressés pour les règles du plan, 90 Ko de plus avec les opérateurs des blocs.
@@ -77,6 +77,38 @@ Arcep, fichiers du 2026-12-11
 ```
 
 Code de sortie : 0 si le numéro est valide, 2 sinon. Pratique dans un script.
+
+### API HTTP (PHP, Java, Go, tableur, outil sans code…)
+
+Une commande lance l’API sur votre machine ou votre serveur, sans rien installer d’autre que Node 18 :
+
+```sh
+npx github:pdg-yns/numeros-fr serve              # http://127.0.0.1:8080
+npx github:pdg-yns/numeros-fr serve --port 3000 --host 0.0.0.0
+```
+
+Ou avec Docker :
+
+```sh
+docker build -t numeros-fr https://github.com/pdg-yns/numeros-fr.git
+docker run -p 8080:8080 numeros-fr
+```
+
+```sh
+curl http://127.0.0.1:8080/v1/lookup/0163001234
+curl -X POST http://127.0.0.1:8080/v1/lookup -H 'Content-Type: application/json' \
+     -d '{"numbers": ["01 63 00 12 34", "3179"]}'
+```
+
+| Adresse | Réponse |
+|---|---|
+| `GET /v1/lookup/{numéro}` | la fiche du numéro (même JSON que `lookup()`, avec le bloc) ; aussi `?number=` |
+| `POST /v1/lookup` | corps `{"number": "…"}`, ou `{"numbers": […]}` pour 1000 numéros au plus |
+| `GET /v1/filters/{format}` | tranches d’appels automatisés ; `?territories=M` pour la métropole |
+| `GET /v1/meta`, `GET /v1/categories` | sources, date des données, catégories du plan |
+| `GET /health` | état du service |
+
+Aucun numéro n’est écrit dans un journal ni gardé après la réponse. Par défaut l’API n’écoute que sur la machine elle-même (`127.0.0.1`) ; `--host 0.0.0.0` l’ouvre au réseau (c’est le réglage de l’image Docker). Les réponses portent `Access-Control-Allow-Origin: *` pour être appelées depuis une page web. En JavaScript, `import { serve } from 'numeros-fr/server'` démarre la même API dans votre propre programme.
 
 ## Ce que renvoie `lookup()`
 

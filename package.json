@@ -1,6 +1,6 @@
 {
   "name": "numeros-fr",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Comprendre un numéro de téléphone français : type, territoire, opérateur du bloc, tranches d'appels automatisés. D'après les fichiers officiels de l'Arcep, sans dépendance.",
   "type": "module",
   "exports": {
@@ -13,7 +13,11 @@
       "default": "./src/operators.js"
     },
     "./data/*": "./data/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./server": {
+      "types": "./src/server.d.ts",
+      "default": "./src/server.js"
+    }
   },
   "main": "./src/index.js",
   "types": "./src/index.d.ts",
@@ -27,8 +31,9 @@
   ],
   "sideEffects": false,
   "scripts": {
-    "test": "node --test tests/lookup.test.js tests/parite.test.js",
-    "donnees": "node scripts/construire.mjs"
+    "test": "node --test tests/lookup.test.js tests/api.test.js tests/parite.test.js",
+    "donnees": "node scripts/construire.mjs",
+    "serve": "node bin/numeros-fr.js serve"
   },
   "engines": {
     "node": ">=18"

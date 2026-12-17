@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "numeros-fr"
-version = "1.0.0"
+version = "1.1.0"
 description = "Comprendre un numéro de téléphone français : type, territoire, opérateur du bloc, tranches de démarchage automatisé. Données officielles de l'Arcep."
 readme = "README.md"
 license = "MIT"

@@ -16,7 +16,7 @@ import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 __all__ = [
     "lookup", "is_automated", "format_number", "to_e164", "filters", "automated_prefixes",
     "FILTER_FORMATS", "meta", "categories", "territories", "operators",
