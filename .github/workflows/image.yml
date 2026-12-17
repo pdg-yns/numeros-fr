@@ -1,0 +1,35 @@
+name: Image Docker
+
+# Construit l'image de l'API, l'essaie, puis la publie sur ghcr.io/pdg-yns/numeros-fr.
+# Lancée à chaque changement du code ou des données (et par donnees.yml après une mise à jour).
+on:
+  push:
+    branches: [main]
+    paths: [Dockerfile, .dockerignore, 'src/**', 'bin/**', 'data/**', package.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency: image
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire
+        run: docker build -t numeros-fr .
+      - name: Essayer avant de publier
+        run: |
+          docker run -d --name api -p 8080:8080 numeros-fr
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8080/health && break; sleep 1; done
+          curl -fs http://127.0.0.1:8080/v1/lookup/0163001234 | grep -q '"category":"automated"'
+          curl -fs http://127.0.0.1:8080/v1/filters/list | grep -q '^0162$'
+          docker rm -f api
+      - name: Publier
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker tag numeros-fr ghcr.io/pdg-yns/numeros-fr:latest
+          docker push ghcr.io/pdg-yns/numeros-fr:latest

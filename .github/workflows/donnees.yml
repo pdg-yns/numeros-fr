@@ -1,0 +1,54 @@
+name: Données de l'Arcep
+
+# Chaque matin : relit les fichiers de l'Arcep sur data.gouv.fr, enregistre les données si elles ont changé,
+# et ouvre un ticket si l'Arcep publie une décision que les règles du plan n'ont pas encore prise en compte.
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency: donnees
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Relire les fichiers de l'Arcep
+        run: node scripts/construire.mjs
+      - name: Tester avant d'enregistrer
+        run: npm test
+      - name: Enregistrer si les données ont changé
+        run: |
+          if [ -z "$(git status --porcelain data src/data)" ]; then echo "Rien de nouveau."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add data src/data
+          git commit -m "Données de l'Arcep du $(node -p "require('./data/meta.json').dataDate")"
+          git push
+          # Un push fait avec GITHUB_TOKEN ne relance pas les autres workflows : on reconstruit l'image à la main.
+          gh workflow run image.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Signaler une nouvelle décision de l'Arcep
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          nouvelles=$(node -p "require('./data/meta.json').rules.newDecisions.join(', ')")
+          [ -z "$nouvelles" ] && exit 0
+          deja=$(gh issue list --state open --label regles --json number -q 'length')
+          [ "$deja" != "0" ] && exit 0
+          gh label create regles --color a9c8ff --description "Règles du plan à relire" 2>/dev/null || true
+          gh issue create --label regles --title "Nouvelle décision de l'Arcep : $nouvelles" \
+            --body "L'Arcep a publié : $nouvelles. Relire scripts/regles.mjs, puis vider DECISIONS_LUES de cette alerte. Page : https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/la-numerotation.html"
