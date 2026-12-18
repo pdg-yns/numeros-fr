@@ -20,4 +20,4 @@ Le comportement attendu est décrit dans `tests/cases.json`, partagé par JavaSc
 1. Mettre le même numéro de version dans `package.json`, `pyproject.toml` et `python/numeros_fr/__init__.py`.
 2. Publier une version (Release) sur GitHub : `.github/workflows/publier.yml` envoie le paquet sur npm et PyPI.
 
-Une seule fois, déclarer la publication de confiance : sur PyPI (dépôt `pdg-yns/numeros-fr`, workflow `publier.yml`, environnement `pypi`) et sur npm (même dépôt et workflow).
+Une seule fois, déclarer la publication de confiance : sur PyPI (dépôt `pdg-yns/numeros-fr`, workflow `publier.yml`, environnement `pypi`) et sur npm (même dépôt et workflow). npm ne permet de la déclarer qu'une fois le paquet créé : la toute première version y a été publiée à la main (`npm publish --access public`). Une version déjà en ligne est sautée par le workflow.
