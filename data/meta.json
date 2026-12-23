@@ -11,7 +11,7 @@
       "name": "Arcep, Identifiants de communications électroniques (noms des opérateurs)",
       "url": "https://www.data.gouv.fr/datasets/identifiants-de-communications-electroniques",
       "licence": "Licence Ouverte / Open Licence",
-      "date": "2026-12-11"
+      "date": "2026-12-18"
     },
     {
       "name": "Arcep, plan national de numérotation, version du 1er janvier 2026 (décision n° 2025-2215)",
@@ -51,5 +51,5 @@
     "plan": "Arcep, plan national de numérotation, version du 1er janvier 2026 (décision n° 2025-2215)",
     "newDecisions": []
   },
-  "fingerprint": "[[\"MAJNUM\",\"https://extranet.arcep.fr/uploads/MAJNUM.csv\",\"2026-12-18\",3760000],[\"MAJNFB\",\"https://extranet.arcep.fr/uploads/MAJNFB.csv\",\"2026-11-27\",22500],[\"GELNUM\",\"https://extranet.arcep.fr/uploads/GELNUM.csv\",\"2026-12-18\",14000],[\"identifiants\",\"https://extranet.arcep.fr/uploads/identifiants_CE.csv\",\"2026-12-11\",null]]"
+  "fingerprint": "[[\"MAJNUM\",\"https://extranet.arcep.fr/uploads/MAJNUM.csv\",\"2026-12-18\",3760000],[\"MAJNFB\",\"https://extranet.arcep.fr/uploads/MAJNFB.csv\",\"2026-11-27\",22500],[\"GELNUM\",\"https://extranet.arcep.fr/uploads/GELNUM.csv\",\"2026-12-18\",14000],[\"identifiants\",\"https://extranet.arcep.fr/uploads/identifiants_CE.csv\",\"2026-12-18\",null]]"
 }
